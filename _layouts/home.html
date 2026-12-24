@@ -2,10 +2,28 @@
 layout: default
 ---
 
-<section class="home-text">
+<section class="home">
+  <h1 class="home-title">{{ site.title }}</h1>
   {% if page.lead %}
     <p class="home-lead">{{ page.lead }}</p>
   {% endif %}
 
-  {{ content }}
+  <div class="home-body">
+    {{ content }}
+  </div>
+
+  {% if site.data.news %}
+  <section class="news">
+    <h2 class="section-label">News</h2>
+    {% assign all_news = site.data.news | sort: 'date' | reverse %}
+    <ul class="news-list">
+      {% for item in all_news limit: 5 %}
+      <li>
+        <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" }}</time>
+        <span>{{ item.content | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </section>

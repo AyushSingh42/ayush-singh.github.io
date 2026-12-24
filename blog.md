@@ -4,22 +4,20 @@ title: Blog
 permalink: /blog/
 ---
 
-# Blog
+<h1 class="page-title">Blog</h1>
 
-{% for post in site.posts %}
-<article class="blog-entry">
-  <h2 class="blog-title">
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-  </h2>
-
-  <div class="blog-date">
-    {{ post.date | date: "%B %d, %Y" }}
-  </div>
-
-  {% if post.description %}
-    <p class="blog-desc">{{ post.description }}</p>
-  {% else %}
-    <p class="blog-desc">{{ post.excerpt | strip_html | truncate: 220 }}</p>
-  {% endif %}
-</article>
-{% endfor %}
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <a class="post-link" href="{{ post.url | relative_url }}">
+      <span class="post-link-title">{{ post.title }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+    </a>
+    {% if post.description %}
+      <p class="post-desc">{{ post.description }}</p>
+    {% else %}
+      <p class="post-desc">{{ post.excerpt | strip_html | truncate: 200 }}</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

@@ -6,16 +6,12 @@ baseurl: "" # keep empty for user site; set to "/repo" for project sites
 permalink: /blog/:year/:month/:day/:title/
 
 header_pages:
-  - research.md
   - blog.md
 
 collections:
   notes:
     output: true
     permalink: /notes/:slug/
-  research:
-    output: true
-    permalink: /research/:title/
 
 defaults:
   - scope:
@@ -23,11 +19,6 @@ defaults:
       type: "notes"
     values:
       layout: "post"
-  - scope:
-      path: ""
-      type: "research"
-    values:
-      layout: "page"
 
 markdown: kramdown
 

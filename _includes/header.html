@@ -1,15 +1,10 @@
-<header class="topbar">
-  <div class="container">
-    <div class="brand">
-      <a class="brand-link" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    </div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
-    <nav class="topnav" aria-label="Site navigation">
-      <a href="{{ '/' | relative_url }}">Home</a>
-      <a href="{{ '/research/' | relative_url }}">Research</a>
-      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>Home</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} class="active"{% endif %}>Blog</a>
     </nav>
-
-    <div class="nav-divider"></div>
   </div>
 </header>
