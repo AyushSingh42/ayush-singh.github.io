@@ -1,7 +1,6 @@
 ---
 layout: home
 title: "Home"
-lead: "CS + Linguistics @ UIUC"
 ---
 
 I study computer science and linguistics at the University of Illinois Urbana-Champaign. My interests include natural language processing, computational linguistics, and the study of language through data-driven and formal methods.
